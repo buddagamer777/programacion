@@ -1,8 +1,9 @@
-name: Crear ejecutable del ejercicio 21
+name: Crear ejecutables de los ejercicios 19 y 21
 
 on:
   push:
     paths:
+      - "e*.py"
       - "21/e21.py"
       - ".github/workflows/build-e21.yml"
   workflow_dispatch:
@@ -11,7 +12,7 @@ permissions:
   contents: write
 
 jobs:
-  crear-exe:
+  crear-exes:
     runs-on: windows-latest
     steps:
       - name: Descargar repositorio
@@ -22,24 +23,33 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Comprobar sintaxis de los ejercicios
+        run: python -m compileall -q .
+
       - name: Instalar PyInstaller
         run: python -m pip install pyinstaller
 
-      - name: Crear ejecutable
+      - name: Crear ejecutable del ejercicio 19
+        run: pyinstaller --noconfirm --onefile --windowed --name e19 e19.py
+
+      - name: Crear ejecutable del ejercicio 21
         run: pyinstaller --noconfirm --onefile --windowed --name e21 21/e21.py
 
-      - name: Guardar ejecutable en la carpeta 21
+      - name: Preparar ejecutables
         shell: pwsh
-        run: Copy-Item dist/e21.exe 21/e21.exe -Force
+        run: |
+          New-Item -ItemType Directory -Force -Path 19 | Out-Null
+          Copy-Item dist/e19.exe 19/e19.exe -Force
+          Copy-Item dist/e21.exe 21/e21.exe -Force
 
-      - name: Subir ejecutable al repositorio
+      - name: Subir ejecutables al repositorio
+        shell: pwsh
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add 21/e21.exe
+          git add 19/e19.exe 21/e21.exe
           git diff --cached --quiet
           if ($LASTEXITCODE -ne 0) {
-            git commit -m "Agregar ejecutable del ejercicio 21"
+            git commit -m "Agregar ejecutables de los ejercicios 19 y 21"
             git push
           }
-        shell: pwsh
