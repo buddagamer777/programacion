@@ -1,12 +1,21 @@
-# Consigna: ingresar alumnos y mostrar el orden de exposicion al terminar.
+# Consigna: sortear aleatoriamente el orden en que los estudiantes deben pasar a exponer.
+import random
+
 try:
-    n=int(input("Cantidad de alumnos: "))
-    if n<=0: print("La cantidad debe ser positiva.")
+    cantidad = int(input("Cantidad de alumnos: "))
+    if cantidad <= 0:
+        print("La cantidad debe ser positiva.")
     else:
-        alumnos=[]
-        for i in range(n):
-            nombre=input(f"Nombre del alumno {i+1}: ").strip()
-            alumnos.append(nombre if nombre else f"Alumno {i+1}")
+        alumnos = []
+        for i in range(cantidad):
+            nombre = input(f"Nombre del alumno {i + 1}: ").strip()
+            if nombre == "":
+                nombre = f"Alumno {i + 1}"
+            alumnos.append(nombre)
+
+        random.shuffle(alumnos)
         print("\nOrden de exposicion:")
-        for i,nombre in enumerate(alumnos,1): print(f"{i}. {nombre}")
-except ValueError: print("Ingrese un numero entero.")
+        for i, nombre in enumerate(alumnos, 1):
+            print(f"{i}. {nombre}")
+except ValueError:
+    print("Ingrese una cantidad entera.")
