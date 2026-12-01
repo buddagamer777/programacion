@@ -155,3 +155,4 @@ variable_categoria.trace_add("write", actualizar_conversiones)
 actualizar_conversiones()
 
 app.mainloop()
+
