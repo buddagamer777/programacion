@@ -1,15 +1,17 @@
-suma = 0
-mult = 1
-M = [[1,2,3,4],
-     [5,6,7,8],
-     [9,10,11,12],
-     [13,14,15,16]]
-
-for i in range(4):
-    for j in range(4):
-        if(i==j):
-            suma = suma+M[i][j]
-            mult = mult*M[i][j]
-            
-print("La suma es", suma)
-print("La multiplicación es", mult)
+# Consigna: calcular suma y producto de las diagonales de una matriz cuadrada.
+try:
+    n=int(input("Tamaño de la matriz: "))
+    if n<=0: print("El tamaño debe ser positivo.")
+    else:
+        matriz=[]
+        for i in range(n):
+            fila=[]
+            for j in range(n): fila.append(float(input(f"Elemento [{i}][{j}]: ")))
+            matriz.append(fila)
+        sp=ss=0; pp=ps=1
+        for i in range(n):
+            sp+=matriz[i][i]; pp*=matriz[i][i]
+            ss+=matriz[i][n-1-i]; ps*=matriz[i][n-1-i]
+        print("Suma diagonal principal:",sp); print("Producto diagonal principal:",pp)
+        print("Suma diagonal secundaria:",ss); print("Producto diagonal secundaria:",ps)
+except ValueError: print("Ingrese valores numericos.")

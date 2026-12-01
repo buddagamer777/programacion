@@ -1,11 +1,12 @@
-cantidad=int(input("ingresa cuanta cantidad deseas extraer: "))
-
-mil=cantidad//1000
-resto=cantidad%1000
-
-doscientos=resto//200
-no_extraido=resto%200
-
-print("se extrajeron ", mil," billetes de $1000")
-print("se extrajeron ", doscientos," billetes de $200")
-print("No se pudo extraer: ", no_extraido)
+# Consigna: realizar operaciones basicas con dos numeros.
+try:
+    a=float(input("Primer numero: ")); b=float(input("Segundo numero: "))
+    op=input("Operacion (+, -, *, /): ")
+    if op=="+": r=a+b
+    elif op=="-": r=a-b
+    elif op=="*": r=a*b
+    elif op=="/" and b!=0: r=a/b
+    elif op=="/": r=None; print("No se puede dividir por cero.")
+    else: r=None; print("Operacion no valida.")
+    if r is not None: print("Resultado:",r)
+except ValueError: print("Ingrese numeros validos.")

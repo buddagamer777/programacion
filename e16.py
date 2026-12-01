@@ -1,15 +1,14 @@
-from PIL import Image  
-import matplotlib.pyplot as plt
-import numpy as np
-
-Imagen= Image.open("kei.jpg") 
-m= np.array(Imagen)       
-dimensiones= np.shape(m)
-grises= np.zeros((dimensiones[0], dimensiones[1]))
-
-for i in range(dimensiones[0]):
-    for j in range(dimensiones[1]): 
-        grises[i][j]= int(m[i][j][0]*0.2989 + m[i][j][1]*0.5870 + m[i][j][2]*0.1140)
-        
-plt.imshow(grises, cmap="gray")
-plt.show()
+# Consigna: convertir una imagen a escala de grises usando una formula manual.
+from PIL import Image
+from tkinter import Tk,filedialog
+root=Tk(); root.withdraw()
+ruta=filedialog.askopenfilename(title="Seleccione una imagen",filetypes=[("Imagenes","*.jpg *.jpeg *.png *.bmp")])
+root.destroy()
+if ruta:
+    imagen=Image.open(ruta).convert("RGB"); pix=imagen.load()
+    for x in range(imagen.width):
+        for y in range(imagen.height):
+            r,g,b=pix[x,y]; gris=int(0.299*r+0.587*g+0.114*b)
+            pix[x,y]=(gris,gris,gris)
+    imagen.show()
+else: print("No se selecciono ninguna imagen.")

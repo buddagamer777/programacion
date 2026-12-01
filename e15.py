@@ -1,24 +1,10 @@
-from PIL import Image  
-import matplotlib.pyplot as plt
-import numpy as np
-
-Imagen= Image.open("kei.jpg")
-Imagen= Imagen.convert("L") 
-m= np.array(Imagen)       
-dimensiones= np.shape(m)  
-
-plt.imshow(m, cmap="gray") 
-plt.show()
-
-filas, columnas= m.shape
-aux= 1
-
-for i in range(filas):
-    for j in range(columnas// 2): 
-        ind_op= columnas-1- j  
-        aux= m[i][j]
-        m[i][j]= m[i][ind_op]
-        m[i][ind_op]= aux
-            
-plt.imshow(m, cmap="gray")
-plt.show()
+# Consigna: crear el espejo horizontal de una imagen en escala de grises.
+from PIL import Image,ImageOps
+from tkinter import Tk,filedialog
+root=Tk(); root.withdraw()
+ruta=filedialog.askopenfilename(title="Seleccione una imagen",filetypes=[("Imagenes","*.jpg *.jpeg *.png *.bmp")])
+root.destroy()
+if ruta:
+    imagen=Image.open(ruta).convert("L")
+    ImageOps.mirror(imagen).show()
+else: print("No se selecciono ninguna imagen.")
