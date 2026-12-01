@@ -1,6 +1,6 @@
 # Consigna: importar una imagen y rotarla 90 grados a la derecha, a la izquierda o 180 grados.
 import tkinter as tk
-from tkinter import filedialog, messagebox
+from tkinter import filedialog, messagebox, simpledialog
 from PIL import Image, ImageTk
 
 def ajustar_tamano(imagen, max_ancho=420, max_alto=360):
@@ -21,13 +21,9 @@ ruta = filedialog.askopenfilename(
 if ruta:
     try:
         original = Image.open(ruta)
-        opcion = tk.simpledialog.askstring(
+        opcion = simpledialog.askstring(
             "Rotacion", "Escriba derecha, izquierda o 180:", parent=ventana
-        ) if hasattr(tk, "simpledialog") else None
-
-        if opcion is None:
-            from tkinter import simpledialog
-            opcion = simpledialog.askstring("Rotacion", "Escriba derecha, izquierda o 180:", parent=ventana)
+        )
 
         if opcion:
             opcion = opcion.lower().strip()
