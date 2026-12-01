@@ -1,9 +1,16 @@
-# Consigna: calcular el promedio de notas de los estudiantes.
+# Consigna: repartir caramelos entre estudiantes e indicar cuantos recibe cada uno y cuantos sobran.
 try:
-    cantidad=int(input("Cantidad de estudiantes: "))
-    if cantidad<=0: print("La cantidad debe ser mayor que cero.")
+    caramelos = int(input("Cantidad de caramelos: "))
+    estudiantes = int(input("Cantidad de estudiantes: "))
+
+    if caramelos < 0:
+        print("La cantidad de caramelos no puede ser negativa.")
+    elif estudiantes <= 0:
+        print("Tiene que haber al menos un estudiante.")
     else:
-        suma=0
-        for i in range(cantidad): suma+=float(input(f"Nota del estudiante {i+1}: "))
-        print("Promedio:",round(suma/cantidad,2))
-except ValueError: print("Ingrese cantidades y notas numericas validas.")
+        por_estudiante = caramelos // estudiantes
+        sobrantes = caramelos % estudiantes
+        print("Caramelos para cada estudiante:", por_estudiante)
+        print("Caramelos que sobran:", sobrantes)
+except ValueError:
+    print("Ingrese cantidades enteras.")
